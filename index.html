@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ion Point | Advanced Chemistry File Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="welcome-screen">
+    <i class="fas fa-atom chemistry-icon"></i>
+    <div class="welcome-title">ION POINT</div>
+    <div class="welcome-subtitle">Advanced, secure, server-side chemical resource management.</div>
+    <button class="enter-button" onclick="transitionToMainApp()">
+        Access Repository <i class="fas fa-chevron-right"></i>
+    </button>
+</div>
+
+<div id="main-app">
+    <nav>
+        <div class="nav-content">
+            <div class="logo-box">
+                <h2><i class="fas fa-flask"></i> ION POINT</h2>
+            </div>
+            <div class="nav-links">
+                <a href="#topics" class="nav-link"><i class="fas fa-vial"></i> Topics</a>
+                <a href="#upload-section" class="nav-link"><i class="fas fa-upload"></i> Upload</a>
+                <a href="#all-files-section" class="nav-link"><i class="fas fa-list-alt"></i> Manager</a>
+                <a href="#help-section" class="nav-link"><i class="fas fa-question-circle"></i> Help</a>
+                <a href="#" onclick="history.back(); return false;" class="nav-link"><i class="fas fa-arrow-left"></i> Back</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header-section">
+            <h1 style="color:var(--text-light); font-size:2.5em; margin-bottom: 5px;">Repository Dashboard</h1>
+            <p class="text-muted">Welcome. Your resources are stored on the server and can be accessed from any device.</p>
+        </div>
+
+        <div class="section" id="topics">
+            <h2><i class="fas fa-microscope"></i> General Chemistry Topics</h2>
+            <div class="file-grid" id="topics-grid"></div>
+        </div>
+
+        <div class="section" id="upload-section">
+            <h2><i class="fas fa-cloud-upload-alt"></i> Upload New Resource</h2>
+            <div class="drop-area" id="drop-area">
+                <input type="file" id="file-input" class="hide" multiple>
+                <div class="upload-icon"><i class="fas fa-file-upload"></i></div>
+                <p style="color:var(--text-light); font-weight: 600;">Drag & Drop files here, or click to browse.</p>
+                <p class="text-muted" style="font-size:0.95em;">Max size: <strong>50 MB</strong> per file. Supported: PDF, DOCX, PPTX, TXT, JPG, PNG, ZIP.</p>
+            </div>
+            
+            <div id="upload-status" class="mt-20 text-center"></div>
+
+            <div class="upload-progress-container" id="upload-progress-container">
+                <div class="upload-progress-bar" id="upload-progress-bar"></div>
+            </div>
+
+            <div id="file-metadata-form" class="hide mt-20">
+                <h3 style="color:var(--accent-cyan);"><i class="fas fa-tag"></i> Assign Category</h3>
+                <label for="upload-category" class="text-muted" style="display:block; margin-bottom: 5px;">Select the most relevant chemistry topic:</label>
+                <select id="upload-category" style="width:100%; margin-bottom:20px;"></select>
+                <button class="file-action-btn download" style="width:100%; padding:15px; font-size: 1.1em;" onclick="uploadFile()">
+                    <i class="fas fa-check-circle"></i> Complete Upload & Save File
+                </button>
+            </div>
+        </div>
+
+        <div class="section" id="all-files-section">
+            <h2><i class="fas fa-list-ul"></i> File Manager</h2>
+
+            <div class="controls-bar">
+                <input type="search" id="file-search" placeholder="Search files (name, category)...">
+                <select id="file-type-filter">
+                    <option value="">Filter by Type</option>
+                </select>
+                <select id="file-category-filter">
+                    <option value="">Filter by Category</option>
+                </select>
+                <button class="file-action-btn" onclick="refreshFileList()">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+
+            <table class="file-table">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-file-alt"></i> File Name</th>
+                        <th><i class="fas fa-tag"></i> Category</th>
+                        <th><i class="fas fa-cogs"></i> Type</th>
+                        <th><i class="fas fa-calendar-alt"></i> Date</th>
+                        <th><i class="fas fa-wrench"></i> Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="files-list"></tbody>
+            </table>
+            <p id="no-files-message" class="text-center mt-20 hide text-muted" style="font-style: italic;">No files found in the repository.</p>
+        </div>
+
+        <div class="section" id="help-section">
+            <h2><i class="fas fa-hands-helping"></i> Information & Guide</h2>
+            <ul style="list-style-type: none; padding-left: 0; margin-top: 20px;">
+                <li style="margin-bottom: 10px;"><i class="fas fa-angle-right" style="color:var(--accent-cyan); margin-right: 8px;"></i> <strong>Storage Limit:</strong> Files up to <strong>500 MB</strong> are accepted.</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-angle-right" style="color:var(--accent-cyan); margin-right: 8px;"></i> <strong>Multi-User:</strong> All users can upload and view files from any device.</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-angle-right" style="color:var(--accent-cyan); margin-right: 8px;"></i> <strong>Persistence:</strong> Files are stored permanently on the server.</li>
+                <li style="margin-bottom: 10px;"><i class="fas fa-angle-right" style="color:var(--accent-cyan); margin-right: 8px;"></i> <strong>File Types:</strong> PDF, DOCX, PPTX, TXT, JPG, PNG, and ZIP files are supported.</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 ION POINT | Chemistry File Repository | Multi-User Server Edition</p>
+    </footer>
+
+    <!-- Modals -->
+    <div id="delete-confirm-modal" class="modal">
+        <div class="modal-content" style="width: 380px; text-align: center;">
+            <h3 style="color:var(--danger); margin-bottom: 10px;"><i class="fas fa-exclamation-triangle"></i> Confirm Deletion</h3>
+            <p id="confirm-message" class="text-muted">Are you sure you want to permanently delete this file?</p>
+            <button class="confirm-yes file-action-btn delete" id="confirm-delete-btn" style="margin: 20px 10px 0; padding: 12px 25px;"> Yes, Delete</button>
+            <button class="confirm-no file-action-btn" onclick="closeModal('delete-confirm-modal')" style="background: var(--bg-secondary); color: var(--text-light); margin: 20px 10px 0; padding: 12px 25px;"> Cancel</button>
+        </div>
+    </div>
+
+    <div id="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
